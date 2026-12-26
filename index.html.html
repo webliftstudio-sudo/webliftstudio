@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebLift Studio — Futuristic Digital Marketing &amp; Web Design Agency</title>
+  <meta name="description" content="WebLift Studio is an affordable, creative digital marketing agency crafting modern websites, 3D digital experiences, and high-impact social media advertising.">
+  <meta name="keywords" content="WebLift Studio, digital marketing agency, website development, digital advertising, responsive web design, social media ads">
+  <meta name="theme-color" content="#05060A">
+
+  <!-- Fonts: Space Grotesk + Syne + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Libraries (Exact query-free versions) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#05060A',
+            midnight: '#0B1026',
+            electric: '#3B82F6',
+            cyanGlow: '#38BDF8',
+            violetGlow: '#8B5CF6',
+            magentaGlow: '#C084FC',
+          },
+          fontFamily: {
+            display: ['"Syne"', '"Space Grotesk"', 'sans-serif'],
+            grotesk: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #05060A;
+      --bg-midnight: #0B1026;
+      --electric: #3B82F6;
+      --violet: #8B5CF6;
+      --cyan: #38BDF8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-void);
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Animated Mesh Gradient Aura Background */
+    .mesh-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.14), transparent 42%),
+                  radial-gradient(circle at 82% 28%, rgba(139, 92, 246, 0.16), transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(11, 16, 38, 0.9), #05060A 75%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.45;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.55), transparent 70%);
+      top: -120px;
+      left: -100px;
+      animation: driftA 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.5), transparent 70%);
+      top: 18%;
+      right: -180px;
+      animation: driftB 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      bottom: -140px;
+      left: 28%;
+      animation: driftC 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes driftA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, 70px) scale(1.15); }
+    }
+    @keyframes driftB {
+      0% { transform: translate(0, 0) scale(1.05); }
+      100% { transform: translate(-110px, 85px) scale(0.95); }
+    }
+    @keyframes driftC {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(70px, -90px) scale(1.12); }
+    }
+
+    /* Subtle futuristic grid overlay */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+    }
+
+    /* Three.js Canvas Layer */
+    #three-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Cards with Interactive Glow */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.62), rgba(5, 6, 10, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.14) 35%, transparent 65%);
+      transition: opacity 0.35s ease;
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(96, 165, 250, 0.4);
+      box-shadow: 0 24px 60px -20px rgba(59, 130, 246, 0.28), 0 0 40px -18px rgba(139, 92, 246, 0.35);
+    }
+
+    .glass-nav {
+      background: rgba(5, 6, 10, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gradient Text Shimmer */
+    .text-gradient {
+      background: linear-gradient(120deg, #F8FAFC 10%, #60A5FA 45%, #A78BFA 78%, #38BDF8 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* 3D Hero Typography Characters */
+    .hero-perspective {
+      perspective: 1100px;
+    }
+    .split-char {
+      display: inline-block;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    /* Glowing Buttons */
+    .btn-primary {
+      position: relative;
+      background: linear-gradient(120deg, #2563EB, #7C3AED, #2563EB);
+      background-size: 220% auto;
+      color: #FFFFFF;
+      box-shadow: 0 0 28px -6px rgba(59, 130, 246, 0.65), 0 0 45px -12px rgba(139, 92, 246, 0.55);
+      transition: background-position 0.5s ease, transform 0.25s ease, box-shadow 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px -4px rgba(56, 189, 248, 0.75), 0 0 60px -10px rgba(139, 92, 246, 0.65);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.3s ease, background 0.3s ease, transform 0.25s ease;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(139, 92, 246, 0.65);
+      background: rgba(139, 92, 246, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Kinetic Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Highlighted Pricing Border */
+    .pricing-featured {
+      position: relative;
+      background: linear-gradient(155deg, rgba(23, 37, 84, 0.78), rgba(15, 12, 41, 0.88));
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 28px 80px -24px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    /* Custom Animated Desktop Cursor */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .has-custom-cursor .cursor-dot,
+      .has-custom-cursor .cursor-ring {
+        display: block;
+      }
+      .cursor-dot {
+        width: 7px;
+        height: 7px;
+        background: #38BDF8;
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.9);
+      }
+      .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid rgba(167, 139, 250, 0.7);
+        transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      }
+      .cursor-ring.is-hover {
+        width: 58px;
+        height: 58px;
+        border-color: rgba(56, 189, 248, 0.95);
+        background: rgba(59, 130, 246, 0.12);
+      }
+    }
+
+    /* Floating Preloader Bar */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #05060A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #preloader.is-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .marquee-track { animation: none; }
+      .orb { animation: none; }
+      .cursor-dot, .cursor-ring { display: none !important; }
+    }
+
+    /* Subtle accessible focus ring */
+    :focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 3px;
+    }
+
+    /* Scroll progress indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #38BDF8, #3B82F6, #8B5CF6, #C084FC);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(3, 4, 10, 0.82);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violetGlow selection:text-white">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="flex items-center gap-3 mb-5">
+      <span class="w-3 h-3 rounded-full bg-cyanGlow shadow-[0_0_20px_#38BDF8] animate-pulse"></span>
+      <span class="font-display text-2xl sm:text-3xl tracking-tight text-white">WebLift Studio</span>
+    </div>
+    <div class="w-48 h-0.5 bg-white/10 rounded-full overflow-hidden">
+      <div id="preloader-bar" class="h-full w-0 bg-gradient-to-r from-cyanGlow via-electric to-violetGlow rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Atmospheric Mesh Gradient & Grid -->
+  <div class="mesh-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <!-- Interactive Three.js 3D Background Canvas -->
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+
+  <!-- Main Content Layer -->
+  <div class="relative z-10">
+
+    <!-- Sticky Futuristic Navigation -->
+    <header class="sticky top-0 z-40 glass-nav">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-2.5 group whitespace-nowrap magnetic-target" aria-label="WebLift Studio Home">
+          <span class="relative flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-electric to-violetGlow shadow-[0_0_20px_rgba(59,130,246,0.5)]">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 17L12 5l7 12" />
+              <path d="M8.5 13h7" />
+            </svg>
+          </span>
+          <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+            WebLift <span class="text-cyanGlow font-semibold">Studio</span>
+          </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#about" class="hover:text-white transition-colors whitespace-nowrap magnetic-target">About</a>
+          <a href="#services" class="hover:text-white transition-colors whitespace-nowrap magnetic-target">Services</a>
+          <a href="#why-us" class="hover:text-white transition-colors whitespace-nowrap magnetic-target">Why Us</a>
+          <a href="#pricing" class="hover:text-white transition-colors whitespace-nowrap magnetic-target">Pricing</a>
+          <a href="#contact" class="hover:text-white transition-colors whitespace-nowrap magnetic-target">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-primary text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap magnetic-target">
+            Start Your Project
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-xl border border-white/15 bg-white/5 text-white hover:bg-white/10 transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-void/95 backdrop-blur-xl px-5 py-5 space-y-3">
+        <a href="#about" class="mobile-nav-link block py-2 text-base font-medium text-slate-200 hover:text-cyanGlow">About</a>
+        <a href="#services" class="mobile-nav-link block py-2 text-base font-medium text-slate-200 hover:text-cyanGlow">Services</a>
+        <a href="#why-us" class="mobile-nav-link block py-2 text-base font-medium text-slate-200 hover:text-cyanGlow">Why Us</a>
+        <a href="#pricing" class="mobile-nav-link block py-2 text-base font-medium text-slate-200 hover:text-cyanGlow">Pricing</a>
+        <a href="#contact" class="mobile-nav-link block py-2 text-base font-medium text-slate-200 hover:text-cyanGlow">Contact</a>
+        <a href="#contact" class="mobile-nav-link mt-3 inline-flex w-full items-center justify-center gap-2 px-5 py-3 rounded-full btn-primary text-sm font-semibold">
+          Start Your Project
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- 3. HERO SECTION -->
+      <section class="relative min-h-[84vh] flex items-center max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-16">
+        <div class="w-full max-w-5xl">
+          <!-- Status Badge -->
+          <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-cyanGlow/30 bg-electric/10 backdrop-blur-md text-xs font-medium text-cyanGlow mb-8 shadow-[0_0_24px_rgba(56,189,248,0.2)]">
+            <span class="w-2 h-2 rounded-full bg-cyanGlow animate-ping"></span>
+            <span class="tracking-widest uppercase">Next-Gen Digital Marketing Agency</span>
+          </div>
+
+          <!-- Cinematic 3D Split Typography Headline -->
+          <h1 id="hero-headline" class="hero-perspective font-display font-extrabold text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] leading-[1.02] tracking-[-0.03em] text-white uppercase mb-7">
+            <span class="block" data-split="WE BUILD.">WE BUILD.</span>
+            <span class="block" data-split="WE ELEVATE." data-gradient="true">WE ELEVATE.</span>
+            <span class="block" data-split="YOU GROW.">YOU GROW.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="hero-stagger max-w-2xl text-base sm:text-lg md:text-xl text-slate-300/90 leading-relaxed font-light mb-10">
+            Creative websites and powerful digital advertising that take your business to the next level.
+          </p>
+
+          <!-- CTAs -->
+          <div class="hero-stagger flex flex-wrap items-center gap-4">
+            <a href="#services" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full btn-primary text-sm sm:text-base font-semibold magnetic-target">
+              Explore Our Services
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full btn-secondary text-sm sm:text-base font-medium text-white magnetic-target">
+              Let's Work Together
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Subtle Interactive Hint & Pillars -->
+          <div class="hero-stagger mt-10 sm:mt-14 pt-6 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl">
+            <div>
+              <p class="font-grotesk text-xs uppercase tracking-[0.18em] text-cyanGlow mb-1">Web Development</p>
+              <p class="text-sm text-slate-400">Responsive, animated &amp; high-converting sites</p>
+            </div>
+            <div>
+              <p class="font-grotesk text-xs uppercase tracking-[0.18em] text-violetGlow mb-1">Digital Advertising</p>
+              <p class="text-sm text-slate-400">Creative social campaigns &amp; promo content</p>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <p class="font-grotesk text-xs uppercase tracking-[0.18em] text-slate-200 mb-1">Brand Elevation</p>
+              <p class="text-sm text-slate-400">Built for ambitious growing businesses</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Marquee Band -->
+      <section aria-label="Agency capabilities marquee" class="relative py-5 border-y border-white/10 bg-midnight/40 backdrop-blur-md overflow-hidden">
+        <div class="marquee-track flex items-center gap-10 font-display text-xl sm:text-2xl uppercase tracking-wider text-slate-300/80 whitespace-nowrap">
+          <span>Modern Websites</span><span class="text-cyanGlow">✦</span>
+          <span>Digital Advertising</span><span class="text-violetGlow">✦</span>
+          <span>3D Experiences</span><span class="text-cyanGlow">✦</span>
+          <span>Brand Presence</span><span class="text-violetGlow">✦</span>
+          <span>Promotional Videos</span><span class="text-cyanGlow">✦</span>
+          <span>Growth Campaigns</span><span class="text-violetGlow">✦</span>
+          <span>Modern Websites</span><span class="text-cyanGlow">✦</span>
+          <span>Digital Advertising</span><span class="text-violetGlow">✦</span>
+          <span>3D Experiences</span><span class="text-cyanGlow">✦</span>
+          <span>Brand Presence</span><span class="text-violetGlow">✦</span>
+          <span>Promotional Videos</span><span class="text-cyanGlow">✦</span>
+          <span>Growth Campaigns</span><span class="text-violetGlow">✦</span>
+        </div>
+      </section>
+
+      <!-- 4. ABOUT WEBLIFT STUDIO -->
+      <section id="about" class="max-w-7xl mx-auto px-5 sm:px-8 py-24 sm:py-32">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6 reveal-up">
+            <p class="font-grotesk text-xs uppercase tracking-[0.22em] text-cyanGlow font-semibold mb-4">About WebLift Studio</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight text-white mb-6">
+              Affordable creativity engineered for <span class="text-gradient">digital growth.</span>
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-6">
+              WebLift Studio is an affordable, creative digital agency dedicated to helping small and medium-sized businesses establish a powerful, memorable online presence without bloated agency overhead.
+            </p>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+              We combine modern website development with scroll-stopping digital advertising—turning everyday businesses into confident, visually striking brands that attract attention and win customers.
+            </p>
+            <a href="#pricing" class="inline-flex items-center gap-2 text-sm font-semibold text-cyanGlow hover:text-white transition-colors magnetic-target">
+              Explore our packages
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+            <div class="glass-card tilt-card rounded-3xl p-6 sm:p-7 reveal-up">
+              <div class="w-11 h-11 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyanGlow mb-5">
+                <i data-lucide="layout-template" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-grotesk font-semibold text-lg text-white mb-2">Modern Web Development</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Fast, responsive, and visually refined websites tailored to reflect your business quality.</p>
+            </div>
+            <div class="glass-card tilt-card rounded-3xl p-6 sm:p-7 reveal-up sm:translate-y-6">
+              <div class="w-11 h-11 rounded-2xl bg-violetGlow/15 border border-violetGlow/30 flex items-center justify-center text-magentaGlow mb-5">
+                <i data-lucide="megaphone" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-grotesk font-semibold text-lg text-white mb-2">Creative Advertising</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Eye-catching ads, graphics, and video storytelling crafted for today’s social feeds.</p>
+            </div>
+            <div class="glass-card tilt-card rounded-3xl p-6 sm:p-7 reveal-up">
+              <div class="w-11 h-11 rounded-2xl bg-cyanGlow/15 border border-cyanGlow/30 flex items-center justify-center text-cyanGlow mb-5">
+                <i data-lucide="orbit" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-grotesk font-semibold text-lg text-white mb-2">Digital Brand Presence</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Cohesive visual identity across web and social so your brand looks unmistakable everywhere.</p>
+            </div>
+            <div class="glass-card tilt-card rounded-3xl p-6 sm:p-7 reveal-up sm:translate-y-6">
+              <div class="w-11 h-11 rounded-2xl bg-electric/15 border border-violetGlow/30 flex items-center justify-center text-white mb-5">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-grotesk font-semibold text-lg text-white mb-2">Built for SMB Growth</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Practical, high-impact digital solutions designed specifically for growing businesses.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. OUR SERVICES (Two Animated 3D Flagship Cards) -->
+      <section id="services" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="text-center max-w-3xl mx-auto mb-14 sm:mb-20 reveal-up">
+          <p class="font-grotesk text-xs uppercase tracking-[0.22em] text-violetGlow font-semibold mb-4">Our Services</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white mb-5">
+            Two disciplines. One <span class="text-gradient">elevated presence.</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Move your cursor across each interactive card to explore how WebLift Studio designs, builds, and promotes modern brands.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- Service 1: Website Development -->
+          <article class="glass-card tilt-card rounded-[2rem] p-8 sm:p-10 flex flex-col justify-between reveal-up group">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-8">
+                <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-electric/30 to-cyanGlow/20 border border-cyanGlow/40 flex items-center justify-center text-cyanGlow shadow-[0_0_30px_rgba(56,189,248,0.28)]">
+                  <i data-lucide="code-2" class="w-7 h-7"></i>
+                </span>
+                <span class="font-grotesk text-xs uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-cyanGlow/30 bg-cyanGlow/10 text-cyanGlow">
+                  01 / Build
+                </span>
+              </div>
+
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4 group-hover:text-cyanGlow transition-colors">
+                Website Development
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-8">
+                Custom-crafted digital storefronts and landing pages that feel effortless on every screen and convert casual visitors into loyal inquiries.
+              </p>
+
+              <ul class="space-y-3.5 mb-10">
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-electric/20 text-cyanGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Modern, responsive websites
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-electric/20 text-cyanGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Premium visual design
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-electric/20 text-cyanGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Smooth animations
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-electric/20 text-cyanGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Mobile-friendly experiences
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-electric/20 text-cyanGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Business landing pages
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+              <button type="button" data-service-modal="web" class="inline-flex items-center gap-2 text-sm font-semibold text-cyanGlow hover:text-white transition-colors magnetic-target">
+                Inspect workflow
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+              <a href="#contact" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-electric text-white text-xs font-semibold tracking-wide transition-colors magnetic-target">
+                Request Web Project
+              </a>
+            </div>
+          </article>
+
+          <!-- Service 2: Digital Advertising -->
+          <article class="glass-card tilt-card rounded-[2rem] p-8 sm:p-10 flex flex-col justify-between reveal-up group">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-8">
+                <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violetGlow/35 to-magentaGlow/20 border border-violetGlow/40 flex items-center justify-center text-magentaGlow shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+                  <i data-lucide="zap" class="w-7 h-7"></i>
+                </span>
+                <span class="font-grotesk text-xs uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full border border-violetGlow/35 bg-violetGlow/10 text-magentaGlow">
+                  02 / Amplify
+                </span>
+              </div>
+
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4 group-hover:text-magentaGlow transition-colors">
+                Digital Advertising
+              </h3>
+              <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-8">
+                High-impact creative campaigns engineered to stop the scroll, elevate your brand story, and put your offer in front of the right audience.
+              </p>
+
+              <ul class="space-y-3.5 mb-10">
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-violetGlow/20 text-magentaGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Creative social media advertisements
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-violetGlow/20 text-magentaGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Promotional videos
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-violetGlow/20 text-magentaGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Social media graphics
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-violetGlow/20 text-magentaGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Marketing content
+                </li>
+                <li class="flex items-center gap-3 text-sm sm:text-base text-slate-200">
+                  <span class="w-6 h-6 rounded-full bg-violetGlow/20 text-magentaGlow flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                  Advertising campaigns
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+              <button type="button" data-service-modal="ads" class="inline-flex items-center gap-2 text-sm font-semibold text-magentaGlow hover:text-white transition-colors magnetic-target">
+                Inspect workflow
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+              <a href="#contact" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-violetGlow text-white text-xs font-semibold tracking-wide transition-colors magnetic-target">
+                Launch a Campaign
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. WHY CHOOSE US? -->
+      <section id="why-us" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-up">
+          <div>
+            <p class="font-grotesk text-xs uppercase tracking-[0.22em] text-cyanGlow font-semibold mb-4">Why Choose Us</p>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white">
+              Craft that punches far above its weight.
+            </h2>
+          </div>
+          <p class="text-slate-400 max-w-md text-sm sm:text-base leading-relaxed">
+            Every detail—from typography and motion timing to ad hooks and conversion flows—is built to give your business an unmistakable edge.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="glass-card tilt-card rounded-3xl p-7 reveal-up">
+            <span class="font-display text-4xl text-gradient block mb-4">01</span>
+            <h3 class="font-grotesk font-semibold text-xl text-white mb-2">Affordable Pricing</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Accessible, transparent options designed so small and growing businesses can compete at a world-class visual level.</p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-7 reveal-up">
+            <span class="font-display text-4xl text-gradient block mb-4">02</span>
+            <h3 class="font-grotesk font-semibold text-xl text-white mb-2">Modern Creativity</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Bold, contemporary art direction and fresh campaign concepts—never recycled, cookie-cutter templates.</p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-7 reveal-up">
+            <span class="font-display text-4xl text-gradient block mb-4">03</span>
+            <h3 class="font-grotesk font-semibold text-xl text-white mb-2">Attention to Detail</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Pixel-sharp layouts, fluid micro-interactions, readable typography, and consistent visual harmony across devices.</p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-7 reveal-up">
+            <span class="font-display text-4xl text-gradient block mb-4">04</span>
+            <h3 class="font-grotesk font-semibold text-xl text-white mb-2">Professional Presentation</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">Polished web experiences and ad creative that build instant credibility and trust with prospective customers.</p>
+          </div>
+
+          <div class="glass-card tilt-card rounded-3xl p-7 sm:col-span-2 lg:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 reveal-up">
+            <div class="max-w-lg">
+              <span class="font-display text-4xl text-gradient block mb-4">05</span>
+              <h3 class="font-grotesk font-semibold text-xl text-white mb-2">Customer-Focused Solutions</h3>
+              <p class="text-sm text-slate-400 leading-relaxed">Every decision starts with your goals, audience, and feedback—collaborative communication from first concept to final launch.</p>
+            </div>
+            <a href="#contact" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-full btn-primary text-sm font-semibold magnetic-target">
+              Talk to Us
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. PRICING -->
+      <section id="pricing" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+          <p class="font-grotesk text-xs uppercase tracking-[0.22em] text-violetGlow font-semibold mb-4">Packages</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white mb-5">
+            Tailored to where you are <span class="text-gradient">going next.</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Every business has unique goals. Choose the package that fits your stage and reach out for a tailored quote.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7 items-stretch">
+          <!-- Starter -->
+          <div class="glass-card tilt-card rounded-[2rem] p-8 flex flex-col justify-between reveal-up">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Starter</h3>
+                <i data-lucide="rocket" class="w-6 h-6 text-cyanGlow"></i>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">For businesses beginning their online journey.</p>
+              <div class="py-5 border-y border-white/10 mb-7">
+                <p class="font-grotesk text-2xl sm:text-3xl font-semibold text-white">Contact for pricing</p>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Clean, modern starter website or landing page</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Mobile-responsive layout</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Essential social media launch graphics</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Direct email &amp; project support</li>
+              </ul>
+            </div>
+            <button type="button" data-select-package="Starter" class="w-full py-3.5 rounded-full btn-secondary text-sm font-semibold text-white magnetic-target">
+              Inquire About Starter
+            </button>
+          </div>
+
+          <!-- Professional (Highlighted) -->
+          <div class="pricing-featured glass-card tilt-card rounded-[2rem] p-8 flex flex-col justify-between reveal-up md:-translate-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Professional</h3>
+                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-electric to-violetGlow text-[11px] uppercase tracking-wider font-semibold text-white shadow-[0_0_20px_rgba(139,92,246,0.5)]">
+                  Popular
+                </span>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed mb-6">For businesses wanting a stronger digital presence.</p>
+              <div class="py-5 border-y border-white/15 mb-7">
+                <p class="font-grotesk text-2xl sm:text-3xl font-semibold text-gradient">Contact for pricing</p>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Custom multi-section website with animations</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Creative social media advertisements</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>Branded graphics &amp; marketing content pack</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-cyanGlow shrink-0"></i>SEO-ready structure &amp; performance polish</li>
+              </ul>
+            </div>
+            <button type="button" data-select-package="Professional" class="w-full py-3.5 rounded-full btn-primary text-sm font-semibold magnetic-target">
+              Inquire About Professional
+            </button>
+          </div>
+
+          <!-- Premium -->
+          <div class="glass-card tilt-card rounded-[2rem] p-8 flex flex-col justify-between reveal-up">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Premium</h3>
+                <i data-lucide="crown" class="w-6 h-6 text-magentaGlow"></i>
+              </div>
+              <p class="text-sm text-slate-400 leading-relaxed mb-6">For businesses wanting a complete digital experience.</p>
+              <div class="py-5 border-y border-white/10 mb-7">
+                <p class="font-grotesk text-2xl sm:text-3xl font-semibold text-white">Contact for pricing</p>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-magentaGlow shrink-0"></i>Flagship interactive website with 3D motion</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-magentaGlow shrink-0"></i>Full digital advertising campaigns</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-magentaGlow shrink-0"></i>Promotional videos &amp; creative direction</li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-magentaGlow shrink-0"></i>End-to-end brand elevation partnership</li>
+              </ul>
+            </div>
+            <button type="button" data-select-package="Premium" class="w-full py-3.5 rounded-full btn-secondary text-sm font-semibold text-white magnetic-target">
+              Inquire About Premium
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT SECTION -->
+      <section id="contact" class="max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-32">
+        <div class="glass-card rounded-[2.25rem] p-7 sm:p-12 lg:p-16 border-white/10 reveal-up">
+          <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+              <div>
+                <p class="font-grotesk text-xs uppercase tracking-[0.22em] text-cyanGlow font-semibold mb-4">Contact WebLift Studio</p>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl leading-[1.06] tracking-tight text-white mb-5">
+                  Ready to lift your brand <span class="text-gradient">higher?</span>
+                </h2>
+                <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed">
+                  Tell us about your business and the goals you want to achieve. We’ll get back to you with creative ideas and a tailored quote.
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Email Card with Copy Action -->
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center text-cyanGlow shrink-0">
+                      <i data-lucide="mail" class="w-5 h-5"></i>
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-[11px] uppercase tracking-wider text-slate-400">Email</p>
+                      <a href="mailto:webliftstudioo6@gmail.com" class="text-sm font-medium text-white hover:text-cyanGlow transition-colors truncate block">
+                        webliftstudioo6@gmail.com
+                      </a>
+                    </div>
+                  </div>
+                  <button type="button" id="copy-email-btn" aria-label="Copy email address" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-electric text-xs font-medium text-white transition-colors shrink-0 magnetic-target">
+                    Copy
+                  </button>
+                </div>
+
+                <!-- Instagram Placeholder Card -->
+                <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-3.5">
+                  <span class="w-10 h-10 rounded-xl bg-violetGlow/15 border border-violetGlow/30 flex items-center justify-center text-magentaGlow shrink-0">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400">Instagram</p>
+                    <p class="text-sm font-medium text-white">@webliftstudio <span class="text-xs text-slate-400 font-normal">(placeholder handle)</span></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form id="contact-form" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="cf-name" class="block text-xs font-grotesk uppercase tracking-wider text-slate-300 mb-2">Your Name *</label>
+                    <input id="cf-name" type="text" required placeholder="Alex Morgan" class="w-full px-4 py-3.5 rounded-xl bg-void/70 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:ring-1 focus:ring-cyanGlow transition-colors">
+                  </div>
+                  <div>
+                    <label for="cf-email" class="block text-xs font-grotesk uppercase tracking-wider text-slate-300 mb-2">Email Address *</label>
+                    <input id="cf-email" type="email" required placeholder="alex@yourbusiness.com" class="w-full px-4 py-3.5 rounded-xl bg-void/70 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:ring-1 focus:ring-cyanGlow transition-colors">
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="cf-business" class="block text-xs font-grotesk uppercase tracking-wider text-slate-300 mb-2">Business Name</label>
+                    <input id="cf-business" type="text" placeholder="Your Brand" class="w-full px-4 py-3.5 rounded-xl bg-void/70 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:ring-1 focus:ring-cyanGlow transition-colors">
+                  </div>
+                  <div>
+                    <label for="cf-package" class="block text-xs font-grotesk uppercase tracking-wider text-slate-300 mb-2">Interested Package</label>
+                    <select id="cf-package" class="w-full px-4 py-3.5 rounded-xl bg-void/70 border border-white/15 text-sm text-white focus:border-cyanGlow focus:ring-1 focus:ring-cyanGlow transition-colors">
+                      <option value="Starter">Starter</option>
+                      <option value="Professional" selected>Professional</option>
+                      <option value="Premium">Premium</option>
+                      <option value="Custom">Not sure yet / Custom</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="cf-message" class="block text-xs font-grotesk uppercase tracking-wider text-slate-300 mb-2">Tell Us About Your Project *</label>
+                  <textarea id="cf-message" rows="4" required placeholder="What kind of website or advertising campaign would help your business grow?" class="w-full px-4 py-3.5 rounded-xl bg-void/70 border border-white/15 text-sm text-white placeholder:text-slate-500 focus:border-cyanGlow focus:ring-1 focus:ring-cyanGlow transition-colors resize-none"></textarea>
+                </div>
+
+                <div id="cf-error" class="hidden px-4 py-3 rounded-xl bg-red-500/15 border border-red-400/40 text-red-200 text-sm"></div>
+
+                <div class="flex flex-wrap items-center gap-4 pt-1">
+                  <button type="submit" class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full btn-primary text-sm sm:text-base font-semibold magnetic-target">
+                    Start Your Project
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                  </button>
+                  <span class="text-xs text-slate-400">Preview form · Direct email: webliftstudioo6@gmail.com</span>
+                </div>
+              </form>
+
+              <!-- Form Success State -->
+              <div id="cf-success" class="hidden p-8 rounded-2xl bg-electric/10 border border-cyanGlow/40 space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-cyanGlow/20 text-cyanGlow flex items-center justify-center">
+                  <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Message ready for liftoff.</h3>
+                <p id="cf-success-text" class="text-sm text-slate-300 leading-relaxed"></p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <a id="cf-mailto-link" href="mailto:webliftstudioo6@gmail.com" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-primary text-xs font-semibold">
+                    Open in Email App
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                  <button type="button" id="cf-reset-btn" class="text-sm font-medium text-cyanGlow hover:underline">
+                    Send another message
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-void/80 backdrop-blur-lg">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <p class="font-display text-xl font-bold text-white">WebLift <span class="text-cyanGlow">Studio</span></p>
+          <p class="text-xs text-slate-400 mt-1">WE BUILD. WE ELEVATE. YOU GROW.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 text-sm text-slate-400">
+          <a href="#about" class="hover:text-white transition-colors">About</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#why-us" class="hover:text-white transition-colors">Why Us</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+        <p class="text-xs text-slate-500">&copy; 2026 WebLift Studio</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Service Workflow Modal -->
+  <div id="service-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="smodal-title">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-7 sm:p-9 border-white/15 shadow-2xl space-y-6">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="smodal-tag" class="font-grotesk text-xs uppercase tracking-[0.2em] text-cyanGlow mb-1.5"></p>
+          <h3 id="smodal-title" class="font-display text-3xl font-bold text-white"></h3>
+        </div>
+        <button id="smodal-close" type="button" aria-label="Close modal" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="smodal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div id="smodal-steps" class="space-y-3"></div>
+      <div class="pt-3 flex items-center justify-between gap-4">
+        <a href="#contact" id="smodal-cta" class="inline-flex items-center gap-2 px-6 py-3 rounded-full btn-primary text-sm font-semibold">
+          Start Your Project
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <button type="button" id="smodal-dismiss" class="text-sm text-slate-400 hover:text-white">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-midnight border border-cyanGlow/40 text-white text-sm font-medium shadow-[0_0_30px_rgba(56,189,248,0.25)] flex items-center gap-2">
+    <i data-lucide="sparkles" class="w-4 h-4 text-cyanGlow"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---------------------------------------------------------
+    // 1. Preloader + Hero Cinematic Split Typography
+    // ---------------------------------------------------------
+    function splitHeroText() {
+      const lines = document.querySelectorAll('#hero-headline [data-split]');
+      lines.forEach(line => {
+        const text = line.getAttribute('data-split');
+        line.innerHTML = '';
+        const isGrad = line.getAttribute('data-gradient') === 'true';
+        [...text].forEach(ch => {
+          const span = document.createElement('span');
+          span.className = isGrad ? 'split-char text-gradient' : 'split-char';
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          line.appendChild(span);
+        });
+      });
+    }
+
+    function runEntranceAnimations() {
+      if (prefersReducedMotion || typeof gsap === 'undefined') {
+        document.getElementById('preloader').classList.add('is-done');
+        return;
+      }
+
+      gsap.to('#preloader-bar', {
+        width: '100%',
+        duration: 0.65,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          document.getElementById('preloader').classList.add('is-done');
+          // Hero 3D flying letters reveal
+          gsap.from('.split-char', {
+            opacity: 0,
+            y: 64,
+            z: -120,
+            rotationX: -75,
+            stagger: { amount: 0.65, from: 'start' },
+            duration: 0.9,
+            ease: 'power4.out'
+          });
+          gsap.from('.hero-stagger', {
+            opacity: 0,
+            y: 26,
+            stagger: 0.12,
+            duration: 0.85,
+            delay: 0.25,
+            ease: 'power3.out'
+          });
+        }
+      });
+
+      // ScrollTrigger Reveals
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        document.querySelectorAll('.reveal-up').forEach((el, idx) => {
+          gsap.from(el, {
+            opacity: 0,
+            y: 42,
+            duration: 0.85,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true
+            }
+          });
+        });
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 2. Three.js Interactive 3D Background Scene
+    // ---------------------------------------------------------
+    function initThreeScene() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('three-bg');
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 11;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Lighting
+      const ambient = new THREE.AmbientLight(0x8899ff, 0.65);
+      scene.add(ambient);
+
+      const blueLight = new THREE.PointLight(0x38bdf8, 2.4, 30);
+      blueLight.position.set(6, 5, 6);
+      scene.add(blueLight);
+
+      const violetLight = new THREE.PointLight(0x8b5cf6, 2.6, 30);
+      violetLight.position.set(-7, -4, 5);
+      scene.add(violetLight);
+
+      // Primary Hero 3D Sculpture (Right side floating centerpiece)
+      const heroGroup = new THREE.Group();
+      heroGroup.position.set(3.8, 0.4, -1.5);
+      scene.add(heroGroup);
+
+      const knotGeo = new THREE.TorusKnotGeometry(1.75, 0.48, 130, 20);
+      const knotMat = new THREE.MeshPhysicalMaterial({
+        color: 0x1e293b,
+        emissive: 0x1d4ed8,
+        emissiveIntensity: 0.25,
+        metalness: 0.78,
+        roughness: 0.18,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.12
+      });
+      const knotMesh = new THREE.Mesh(knotGeo, knotMat);
+      heroGroup.add(knotMesh);
+
+      const wireGeo = new THREE.IcosahedronGeometry(2.95, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0x8b5cf6,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.18
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      heroGroup.add(wireMesh);
+
+      const ringGeo = new THREE.TorusGeometry(3.4, 0.025, 12, 120);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.42
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI * 0.35;
+      heroGroup.add(ringMesh);
+
+      // Floating Abstract Geometric Shards
+      const shards = [];
+      const shardGeo = new THREE.OctahedronGeometry(0.32, 0);
+      for (let i = 0; i < 14; i++) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: i % 2 === 0 ? 0x38bdf8 : 0xa78bfa,
+          metalness: 0.8,
+          roughness: 0.2,
+          emissive: i % 2 === 0 ? 0x1d4ed8 : 0x6d28d9,
+          emissiveIntensity: 0.35
+        });
+        const mesh = new THREE.Mesh(shardGeo, mat);
+        mesh.position.set(
+          (Math.random() - 0.5) * 18,
+          (Math.random() - 0.5) * 11,
+          -2 - Math.random() * 6
+        );
+        const s = 0.55 + Math.random() * 1.1;
+        mesh.scale.set(s, s, s);
+        mesh.userData = {
+          baseY: mesh.position.y,
+          speed: 0.4 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          rotX: (Math.random() - 0.5) * 0.014,
+          rotY: (Math.random() - 0.5) * 0.018
+        };
+        scene.add(mesh);
+        shards.push(mesh);
+      }
+
+      // Dynamic Glowing Starfield Particles
+      const particleCount = 650;
+      const positions = new Float32Array(particleCount * 3);
+      const colors = new Float32Array(particleCount * 3);
+      const cBlue = new THREE.Color(0x38bdf8);
+      const cViolet = new THREE.Color(0xa78bfa);
+      const cWhite = new THREE.Color(0xe2e8f0);
+
+      for (let i = 0; i < particleCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 32;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 22;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 18 - 2;
+        const pick = i % 3 === 0 ? cBlue : (i % 3 === 1 ? cViolet : cWhite);
+        colors[i * 3] = pick.r;
+        colors[i * 3 + 1] = pick.g;
+        colors[i * 3 + 2] = pick.b;
+      }
+
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const pMat = new THREE.PointsMaterial({
+        size: 0.07,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.72
+      });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Mouse & Scroll Parallax State
+      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+      let scrollRatio = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      }, { passive: true });
+
+      window.addEventListener('scroll', () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollRatio = window.scrollY / maxScroll;
+        const bar = document.getElementById('scroll-progress');
+        if (bar) bar.style.width = `${(scrollRatio * 100).toFixed(2)}%`;
+      }, { passive: true });
+
+      function updateLayoutForWidth() {
+        const w = window.innerWidth;
+        if (w < 768) {
+          heroGroup.position.set(0, 1.5, -5);
+          heroGroup.scale.set(0.68, 0.68, 0.68);
+        } else if (w < 1024) {
+          heroGroup.position.set(2.4, 0.5, -3);
+          heroGroup.scale.set(0.84, 0.84, 0.84);
+        } else {
+          heroGroup.position.set(3.8, 0.4, -1.5);
+          heroGroup.scale.set(1, 1, 1);
+        }
+      }
+      updateLayoutForWidth();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        updateLayoutForWidth();
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        targetX += (mouseX - targetX) * 0.05;
+        targetY += (mouseY - targetY) * 0.05;
+
+        if (!prefersReducedMotion) {
+          knotMesh.rotation.x = t * 0.22 + targetY * 0.35;
+          knotMesh.rotation.y = t * 0.28 + targetX * 0.45;
+          wireMesh.rotation.y = -t * 0.14 + targetX * 0.2;
+          wireMesh.rotation.x = t * 0.09;
+          ringMesh.rotation.z = t * 0.18;
+
+          heroGroup.position.y = (window.innerWidth < 768 ? 1.5 : 0.4) + Math.sin(t * 0.8) * 0.25 - scrollRatio * 3.2;
+          heroGroup.rotation.z = scrollRatio * 0.8;
+
+          particles.rotation.y = t * 0.025 + targetX * 0.08;
+          particles.rotation.x = targetY * 0.05 - scrollRatio * 0.35;
+
+          shards.forEach(s => {
+            s.position.y = s.userData.baseY + Math.sin(t * s.userData.speed + s.userData.phase) * 0.45 - scrollRatio * 2.5;
+            s.rotation.x += s.userData.rotX;
+            s.rotation.y += s.userData.rotY;
+          });
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ---------------------------------------------------------
+    // 3. Custom Animated Cursor (Desktop)
+    // ---------------------------------------------------------
+    function initCustomCursor() {
+      if (prefersReducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      document.body.classList.add('has-custom-cursor');
+      const dot = document.getElementById('cursor-dot');
+      const ring = document.getElementById('cursor-ring');
+      let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      let rx = mx, ry = my;
+
+      window.addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = `${mx}px`;
+        dot.style.top = `${my}px`;
+      }, { passive: true });
+
+      function follow() {
+        rx += (mx - rx) * 0.14;
+        ry += (my - ry) * 0.14;
+        ring.style.left = `${rx}px`;
+        ring.style.top = `${ry}px`;
+        requestAnimationFrame(follow);
+      }
+      follow();
+
+      document.querySelectorAll('a, button, input, textarea, select, .tilt-card').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('is-hover'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('is-hover'));
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. Interactive 3D Tilt & Specular Glow on Cards
+    // ---------------------------------------------------------
+    function initTiltCards() {
+      if (prefersReducedMotion) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+          card.style.setProperty('--mx', `${px}%`);
+          card.style.setProperty('--my', `${py}%`);
+
+          const rotateY = ((x / rect.width) - 0.5) * 9;
+          const rotateX = -((y / rect.height) - 0.5) * 9;
+          card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(6px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 5. Service Modal Data & Controls
+    // ---------------------------------------------------------
+    const SERVICE_DETAILS = {
+      web: {
+        tag: '01 / Website Development',
+        title: 'Modern Websites Built to Impress',
+        desc: 'We design and engineer fast, responsive websites that feel custom-built for your brand and guide visitors naturally toward contacting you.',
+        steps: [
+          { num: '01', name: 'Discovery & Layout Strategy', detail: 'Clarifying your goals, audience, and page flow for maximum clarity.' },
+          { num: '02', name: 'Visual Design & Motion', detail: 'Crafting futuristic glassmorphic UI, bold typography, and smooth transitions.' },
+          { num: '03', name: 'Build, Mobile QA & Launch', detail: 'Clean, accessible, SEO-ready code tested across desktop, tablet, and mobile.' }
+        ]
+      },
+      ads: {
+        tag: '02 / Digital Advertising',
+        title: 'Campaigns That Command Attention',
+        desc: 'From promotional videos to sharp social graphics, we craft advertising content that turns passive scrolling into genuine brand interest.',
+        steps: [
+          { num: '01', name: 'Creative Angle & Hook Research', detail: 'Defining messaging that resonates immediately with your ideal customers.' },
+          { num: '02', name: 'Ad Design & Video Production', detail: 'Producing scroll-stopping social media ads, graphics, and promotional videos.' },
+          { num: '03', name: 'Campaign Launch & Refinement', detail: 'Rolling out cohesive marketing content built to strengthen your brand presence.' }
+        ]
+      }
+    };
+
+    function openServiceModal(key) {
+      const data = SERVICE_DETAILS[key];
+      if (!data) return;
+      document.getElementById('smodal-tag').textContent = data.tag;
+      document.getElementById('smodal-title').textContent = data.title;
+      document.getElementById('smodal-desc').textContent = data.desc;
+      document.getElementById('smodal-steps').innerHTML = data.steps.map(s => `
+        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-start gap-3.5">
+          <span class="font-display text-lg text-cyanGlow">${s.num}</span>
+          <div>
+            <p class="font-grotesk font-semibold text-sm text-white">${s.name}</p>
+            <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">${s.detail}</p>
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('service-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeServiceModal() {
+      document.getElementById('service-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 6. Toast Helper & Copy-to-Clipboard Fallback
+    // ---------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast('Email copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard');
+      } catch (e) {
+        showToast('Email: webliftstudioo6@gmail.com');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ---------------------------------------------------------
+    // 7. Wire Up Events on Load
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      splitHeroText();
+      initThreeScene();
+      initCustomCursor();
+      initTiltCards();
+      runEntranceAnimations();
+
+      // Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Pricing Package Buttons
+      document.querySelectorAll('[data-select-package]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pkg = btn.dataset.selectPackage;
+          document.getElementById('cf-package').value = pkg;
+          document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+          showToast(`Selected ${pkg} package`);
+        });
+      });
+
+      // Service Workflow Modals
+      document.querySelectorAll('[data-service-modal]').forEach(btn => {
+        btn.addEventListener('click', () => openServiceModal(btn.dataset.serviceModal));
+      });
+      document.getElementById('smodal-close').addEventListener('click', closeServiceModal);
+      document.getElementById('smodal-dismiss').addEventListener('click', closeServiceModal);
+      document.getElementById('smodal-cta').addEventListener('click', closeServiceModal);
+      document.getElementById('service-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'service-modal') closeServiceModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeServiceModal();
+      });
+
+      // Copy Email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        copyText('webliftstudioo6@gmail.com');
+      });
+
+      // Contact Form Submission
+      const form = document.getElementById('contact-form');
+      const errBox = document.getElementById('cf-error');
+      const successBox = document.getElementById('cf-success');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('cf-name').value.trim();
+        const email = document.getElementById('cf-email').value.trim();
+        const business = document.getElementById('cf-business').value.trim();
+        const pkg = document.getElementById('cf-package').value;
+        const message = document.getElementById('cf-message').value.trim();
+
+        if (!name || !email || !email.includes('@') || !message) {
+          errBox.textContent = 'Please enter your name, a valid email address, and a short note about your project.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        errBox.classList.add('hidden');
+
+        const subject = encodeURIComponent(`WebLift Studio Inquiry — ${pkg} Package (${name})`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nBusiness: ${business || 'N/A'}\nPackage: ${pkg}\n\nProject Details:\n${message}`);
+        document.getElementById('cf-mailto-link').href = `mailto:webliftstudioo6@gmail.com?subject=${subject}&body=${body}`;
+        document.getElementById('cf-success-text').textContent =
+          `Thanks, ${name}! Your ${pkg} inquiry is drafted below. Click "Open in Email App" to send it directly to webliftstudioo6@gmail.com.`;
+
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        showToast('Project inquiry prepared');
+      });
+
+      document.getElementById('cf-reset-btn').addEventListener('click', () => {
+        form.reset();
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
